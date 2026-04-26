@@ -473,52 +473,48 @@
     </ol>
   </nav>
 
-  <!-- =================== 1. GIT =================== -->
+  <!-- =================== 1. GIT ===================
+  -->
   <section id="git">
     <div class="sect-label">שלב ראשון</div>
     <h2>התקנת Git</h2>
     <p class="sect-intro">
-      Git זה מערכת ניהול גרסאות. מה שחשוב לדעת: קלוד משתמש בו כדי לשמור ולבטל שינויים בקבצים שלכם. לא צריך להתעמק בזה, רק להתקין.
+      Git הוא מערכת ניהול גרסאות. קלוד משתמש בו ברקע כדי לשמור ולבטל שינויים בקבצים שלכם. לא צריך להתעמק, רק לוודא שהוא קיים על המחשב. השלבים שונים בין Mac ל-Windows.
     </p>
 
-    <div class="step">
+    <div class="step os-only os-win">
       <div class="step-num">01</div>
       <div class="step-content">
         <h3>הורדת קובץ ההתקנה</h3>
-
-        <div class="os-only os-mac">
-          <p><span class="os-chip">Mac</span>מורידים את ההתקנה מהאתר הרשמי של Git. בדף יש כפתור כחול עם "Binary installer".</p>
-          <a class="download-row" href="https://git-scm.com/download/mac" target="_blank" rel="noopener">git-scm.com/download/mac</a>
-        </div>
-
-        <div class="os-only os-win">
-          <p><span class="os-chip">Windows</span>מורידים את הגרסה העדכנית של Git ל-Windows (64-bit). ההורדה מתחילה אוטומטית אחרי כניסה לדף.</p>
-          <a class="download-row" href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>
-        </div>
+        <p><span class="os-chip">Windows</span>מורידים את הגרסה העדכנית של Git ל-Windows (64-bit). ההורדה מתחילה אוטומטית עם כניסה לדף.</p>
+        <a class="download-row" href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>
       </div>
     </div>
 
-    <div class="step">
+    <div class="step os-only os-win">
       <div class="step-num">02</div>
       <div class="step-content">
         <h3>הרצת ההתקנה</h3>
-
-        <div class="os-only os-mac">
-          <p>פותחים את הקובץ שהורד. אם הוא <code>.dmg</code>, לוחצים פעמיים על הקובץ שבתוכו (עם סיומת <code>.pkg</code>) ועוברים את אשף ההתקנה עם Continue ו-Install.</p>
-          <p>אם macOS חוסם את הקובץ כי הוא "לא מזוהה": לחיצה ימנית על הקובץ ← Open ← Open Anyway.</p>
-        </div>
-
-        <div class="os-only os-win">
-          <p>פותחים את הקובץ שהורד (<code>.exe</code>). האשף מציג כמה מסכים של הגדרות. בכל מסך לוחצים Next בלי לשנות כלום. בסוף Install ואז Finish.</p>
-        </div>
+        <p>פותחים את הקובץ שהורד (<code>.exe</code>). האשף מציג כמה מסכים של הגדרות. בכל מסך לוחצים <strong>Next</strong> בלי לשנות כלום. בסוף <strong>Install</strong> ואז <strong>Finish</strong>.</p>
       </div>
     </div>
 
-    <div class="step">
+    <div class="step os-only os-win">
       <div class="step-num">03</div>
       <div class="step-content">
         <h3>לא מגדירים כלום ידנית</h3>
         <p>השם והאימייל של Git יוגדרו בסוף דרך פרומפט לקלוד. לא צריך לפתוח טרמינל בשביל זה.</p>
+      </div>
+    </div>
+
+    <div class="step os-only os-mac">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>אין מה להתקין ידנית</h3>
+        <p><span class="os-chip">Mac</span>ב-Mac, Git כבר מותקן ברוב המקרים, כחלק מ-Xcode Command Line Tools של Apple. גם אם לא, אין צורך להתקין אותו ידני: בשלב האחרון של הדף הזה (אחרי שתתקין AntiGravity ותחבר את Claude), אחד הפרומפטים יבדוק אם Git קיים, ואם חסר - יפעיל בעצמו את חלון ההתקנה של Apple. כל מה שתצטרך לעשות זה לאשר אותו.</p>
+        <div class="note">
+          <strong>בקצרה:</strong> דלג ישר ל<a href="#antigravity">שלב השני</a> (התקנת AntiGravity). את Git נסגור בסוף.
+        </div>
       </div>
     </div>
   </section>
@@ -994,9 +990,11 @@ antigravity --install-extension yechielby.claude-code-rtl</div>
           <div class="prompt-body">תבדוק לי שהסביבה מוכנה לסדנה ותחזיר לי דוח קצר בעברית:
 
 1. git מותקן? מה הגרסה? מה השם והאימייל שמוגדרים בו?
+   - אם git חסר ואני על Mac: תריץ xcode-select --install. זה יפתח חלון מערכת שאני אצטרך לאשר. תגיד לי לאשר ולחזור אליך.
+   - אם git חסר ואני על Windows: תגיד לי לחזור לשלב הראשון של הדף ולהתקין מ-git-scm.com/download/win.
 2. node מותקן? מה הגרסה? (צריך 18 ומעלה)
 3. npm מותקן? מה הגרסה?
-4. יש לך גישה לתיקיית הבית שלי לקריאה ולכתיבה?
+4. יש לך גישה לתיקיית הבית שלי לקריאה וכתיבה?
 
 תחזיר טבלה פשוטה: מה יש, מה חסר. אם חסר node, אל תנסה להתקין, פשוט תגיד לי.</div>
         </div>
